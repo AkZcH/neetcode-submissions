@@ -1,0 +1,22 @@
+class Solution:
+    def longestConsecutive(self, nums: List[int]) -> int:
+        if len(nums) == 0:
+            return 0
+        
+        result = 1
+        data = set()
+
+        for num in nums:
+            data.add(num)
+
+        for num in data:
+            if (num - 1) not in data:
+                count = 1
+                current = num
+
+                while current + 1 in data:
+                    count += 1
+                    current = current + 1
+                    result = max(result, count)
+
+        return result
